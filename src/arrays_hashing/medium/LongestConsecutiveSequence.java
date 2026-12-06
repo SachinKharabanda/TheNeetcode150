@@ -10,7 +10,7 @@ public class LongestConsecutiveSequence {
     public int longestConsecutive(int[] nums) {
 
 
-        Map<Integer, Integer> linkedMap = new HashMap<>();
+        /*Map<Integer, Integer> linkedMap = new HashMap<>();
         int total = 0;
 
         for (int i = 0; i < nums.length; i++) {
@@ -47,7 +47,37 @@ public class LongestConsecutiveSequence {
 
         }
 
-        return total;
+        return total;*/
+
+        //this sol uses much less lines
+        Map<Integer, Integer> map = new HashMap<>();
+        int len = 0;
+
+        for (int x : nums) {
+            map.put(x, x+1);
+        }
+
+        Set<Integer> valSet = map.keySet();
+
+        for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
+
+            int val = entry.getKey();
+
+            if (!map.containsKey(val-1)) {
+                int tempLen = 0;
+
+                while (valSet.contains(val)) {
+                    tempLen++;
+                    val++;
+                }
+
+                if (tempLen > len) { len = tempLen; }
+
+            }
+
+        }
+
+        return len;
 
 
     }
